@@ -9,12 +9,12 @@ return [
             'sub_menu' => '#'
         ],
         [
-            'title' => 'Kanban Management',
+            'title' => 'Sample Module',
             'url' => '#',
             'icon' => 'clipboard-list',
             'sub_menu' => [
                 [
-                    'title' => 'Kanban Cards',
+                    'title' => 'Sample Items',
                     'url' => 'kanban/cards',
                     'icon' => 'credit-card',
                     'sub_menu' => '#'
@@ -39,7 +39,7 @@ return [
             'icon' => 'chart-bar',
             'sub_menu' => [
                 [
-                    'title' => 'Kanban Status',
+                    'title' => 'Sample Status',
                     'url' => 'reports/kanban-status',
                     'icon' => 'file-alt',
                     'sub_menu' => '#'

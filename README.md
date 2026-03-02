@@ -1,6 +1,6 @@
-# JAI E-Kanban
+# Base Admin System (Laravel + jQuery)
 
-JAI E-Kanban modernizes the kanban workflow for PT JAI by digitizing supplier orders, stock replenishment, and access provisioning. The system features database-driven menus, group-based permissions, and modal-first CRUD flows that keep the UX fast and consistent with the legacy web properties.
+This repository serves as a **base starter project** for creating new, modern admin applications. It provides a robust foundation with out-of-the-box features like dynamic database-driven menus, group-based permissions, and modal-first CRUD flows based on the AdminLTE 3 / jQuery stack. Use this template to rapidly kickstart new admin panels with consistent UI/UX and pre-configured role-based access control.
 
 ## ✨ Key Features
 
@@ -24,8 +24,8 @@ JAI E-Kanban modernizes the kanban workflow for PT JAI by digitizing supplier or
 ## 🚀 Quick Start (Docker)
 
 ```bash
-git clone https://github.com/hasanupin/jai_e_kanban.git
-cd jai_e_kanban
+git clone git@github.com:hasanupin/base_admin_system_laravel_jquery.git
+cd base_admin_system_laravel_jquery
 
 cp .env.example .env
 docker-compose up -d --build

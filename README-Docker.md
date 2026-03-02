@@ -1,6 +1,6 @@
-# JAI E-Kanban Application
+# Base Admin System Application
 
-JAI E-Kanban is a web-based kanban management system that digitizes supplier ordering, kanban card tracking, and access-control workflows for PT JAI. The application offers user, group, and menu administration with granular permissions, AJAX-driven forms, and responsive modals on top of the AdminLTE UI kit.
+Base Admin System is a web-based generic management system template that provides a foundation for building custom admin interfaces. The application offers user, group, and menu administration with granular permissions, AJAX-driven forms, and responsive modals on top of the AdminLTE UI kit.
 
 ## Technology Stack
 
@@ -23,8 +23,8 @@ JAI E-Kanban is a web-based kanban management system that digitizes supplier ord
 ### 2. Clone the Repository
 
 ```bash
-git clone https://github.com/hasanupin/jai_e_kanban.git
-cd jai_e_kanban
+git clone git@github.com:hasanupin/base_admin_system_laravel_jquery.git
+cd base_admin_system_laravel_jquery
 ```
 
 ### 3. Environment Configuration
@@ -37,7 +37,7 @@ The template already includes sensible defaults:
 
 | Key | Value |
 | --- | --- |
-| DB_DATABASE | jai_e_kanban |
+| DB_DATABASE | base_admin |
 | DB_HOST | db |
 | DB_USERNAME | laravel_user |
 | DB_PASSWORD | laravel_password |
@@ -91,7 +91,7 @@ docker-compose down               # Stop and remove containers
 
 ### Database & Cache
 
-- MySQL DSN: `mysql://laravel_user:laravel_password@127.0.0.1:3308/jai_e_kanban`
+- MySQL DSN: `mysql://laravel_user:laravel_password@127.0.0.1:3308/base_admin`
 - Redis: `redis://127.0.0.1:6381`
 
 ## Running Without Docker
@@ -115,7 +115,7 @@ MySQL credentials should match your local setup; update `.env` accordingly.
 - Consistent JSON responses with custom helper for AJAX flows
 - Modal-powered CRUD forms, DataTables integration, and Select2 enhanced selects
 - Middleware-enforced menu access with per-action permission flags
-- Blue AdminLTE theme derived from legacy JAI styling for UI consistency
+- Blue AdminLTE theme aligned with standard styling for UI consistency
 
 ## Troubleshooting
 

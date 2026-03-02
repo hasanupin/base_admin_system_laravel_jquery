@@ -1,9 +1,16 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "hasanupin/base-admin-system",
     "type": "project",
-    "description": "JAI E-Kanban Application",
-    "keywords": ["laravel", "framework", "kanban", "e-kanban"],
+    "description": "Base Admin System - A starter project for creating new admin applications.",
+    "keywords": [
+        "laravel",
+        "framework",
+        "admin",
+        "adminlte",
+        "base",
+        "starter"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.4",
