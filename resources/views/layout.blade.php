@@ -98,7 +98,7 @@
     <div class="float-right d-none d-sm-block">
       <b>Version</b> 1.0.0
     </div>
-    <strong>Copyright &copy; 2025 <a href="https://technobit.co.id">Technobit Indonesia</a>.</strong> All rights reserved.
+    <strong>Copyright &copy; 2026 <a href="https://technobit.co.id">Albiruni Software Studio</a>.</strong> All rights reserved.
   </footer>
 </div>
 <!-- ./wrapper -->
