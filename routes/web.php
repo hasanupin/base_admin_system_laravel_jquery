@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\System\UserController;
 use App\Http\Controllers\System\UserGroupController;
-use App\Http\Controllers\System\MenuController;
 use App\Http\Controllers\Auth\LoginController;
 
 Route::get('/', function () {
@@ -30,9 +29,5 @@ Route::middleware('auth')->group(function() {
         Route::get('user-groups/datatable/data', [UserGroupController::class, 'datatable'])->name('user-groups.datatable');
         Route::get('user-groups/{id}/permissions', [UserGroupController::class, 'permissions'])->name('user-groups.permissions');
         Route::put('user-groups/{id}/permissions', [UserGroupController::class, 'updatePermissions'])->name('user-groups.permissions.update');
-        
-        // Menus Management
-        Route::resource('menus', MenuController::class);
-        Route::get('menus/datatable/data', [MenuController::class, 'datatable'])->name('menus.datatable');
     });
 });

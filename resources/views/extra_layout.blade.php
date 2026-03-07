@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JAI E-Kanban | Log in</title>
+  <title>Admin System | Log in</title>
 
   <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
@@ -21,7 +21,7 @@
 <body class="hold-transition login-page accent-primary">
 <div class="login-box">
   <div class="login-logo">
-    <a href="#"><b>JAI</b> E-Kanban</a>
+    <a href="#"><b>Admin</b> System</a>
   </div>
   <!-- /.login-logo -->
   @yield('content')

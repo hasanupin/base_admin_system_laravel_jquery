@@ -4,7 +4,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="{{url('dashboard')}}" class="brand-link">
-      <span class="brand-text font-weight-light">E-Kanban</span>
+      <span class="brand-text font-weight-light">Admin System</span>
     </a>
 
     <!-- Sidebar -->
@@ -23,42 +23,41 @@
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
             @foreach($userMenus as $menu)
             @php
+                $hasChildren = is_array($menu['sub_menu']);
                 $hasActiveChild = false;
-                $isParentActive = request()->is(ltrim($menu->url, '/'));
-                
-                // Check if any child menu is active
-                if(count($menu->children) > 0) {
-                    foreach($menu->children as $child) {
-                        if(request()->is(ltrim($child->url, '/')) || request()->is(ltrim($child->url, '/').'/*')) {
+                $isParentActive = request()->is(ltrim($menu['url'], '/'));
+
+                if ($hasChildren) {
+                    foreach ($menu['sub_menu'] as $child) {
+                        if (request()->is(ltrim($child['url'], '/')) || request()->is(ltrim($child['url'], '/').'/*')) {
                             $hasActiveChild = true;
                             break;
                         }
                     }
                 }
-                
-                $menuOpen = $hasActiveChild ? 'menu-open' : '';
+
                 $menuIsOpen = $hasActiveChild ? 'menu-is-opening menu-open' : '';
             @endphp
-            <li class="nav-item {{ count($menu->children) > 0 ? 'has-treeview' : '' }} {{ $menuIsOpen }}">
-                <a href="{{ $menu->url == '#' ? '#' : url($menu->url) }}" class="nav-link {{ $isParentActive || $hasActiveChild ? 'active' : '' }}">
-                    <i class="nav-icon {{ $menu->icon }}"></i>
+            <li class="nav-item {{ $hasChildren ? 'has-treeview' : '' }} {{ $menuIsOpen }}">
+                <a href="{{ $menu['url'] === '#' ? '#' : url($menu['url']) }}" class="nav-link {{ $isParentActive || $hasActiveChild ? 'active' : '' }}">
+                    <i class="nav-icon {{ $menu['icon'] }}"></i>
                     <p>
-                        {{ $menu->name }}
-                        @if(count($menu->children) > 0)
+                        {{ $menu['title'] }}
+                        @if($hasChildren)
                         <i class="right fas fa-angle-left"></i>
                         @endif
                     </p>
                 </a>
-                @if(count($menu->children) > 0)
+                @if($hasChildren)
                 <ul class="nav nav-treeview" style="{{ $hasActiveChild ? 'display: block;' : '' }}">
-                    @foreach($menu->children as $subMenu)
+                    @foreach($menu['sub_menu'] as $subMenu)
                         @php
-                            $isSubMenuActive = request()->is(ltrim($subMenu->url, '/')) || request()->is(ltrim($subMenu->url, '/').'/*');
+                            $isSubMenuActive = request()->is(ltrim($subMenu['url'], '/')) || request()->is(ltrim($subMenu['url'], '/').'/*');
                         @endphp
                         <li class="nav-item">
-                            <a href="{{ $subMenu->url == '#' ? '#' : url($subMenu->url) }}" class="nav-link {{ $isSubMenuActive ? 'active' : '' }}">
-                            <i class="{{ $subMenu->icon }} nav-icon"></i>
-                            <p>{{ $subMenu->name }}</p>
+                            <a href="{{ $subMenu['url'] === '#' ? '#' : url($subMenu['url']) }}" class="nav-link {{ $isSubMenuActive ? 'active' : '' }}">
+                            <i class="{{ $subMenu['icon'] }} nav-icon"></i>
+                            <p>{{ $subMenu['title'] }}</p>
                             </a>
                         </li>
                     @endforeach

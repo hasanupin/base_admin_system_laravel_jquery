@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\UserGroup;
-use App\Models\Menu;
 use App\Models\GroupMenuAccess;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -87,8 +86,8 @@ class UserGroupService
     public function getPermissions($groupId)
     {
         $group = UserGroup::findOrFail($groupId);
-        $menus = Menu::with(['children'])->whereNull('parent_id')->orderBy('order')->get();
-        $permissions = GroupMenuAccess::where('group_id', $groupId)->get()->keyBy('menu_id');
+        $menus = config('menu.main_menu', []);
+        $permissions = GroupMenuAccess::where('group_id', $groupId)->get()->keyBy('menu_code');
 
         return [
             'group' => $group,
@@ -99,19 +98,17 @@ class UserGroupService
 
     public function updatePermissions($groupId, array $permissions)
     {
-        $group = UserGroup::findOrFail($groupId);
+        UserGroup::findOrFail($groupId);
 
         DB::beginTransaction();
         try {
-            // Delete existing permissions
             GroupMenuAccess::where('group_id', $groupId)->delete();
 
-            // Insert new permissions
-            foreach ($permissions as $menuId => $perms) {
+            foreach ($permissions as $menuCode => $perms) {
                 if (isset($perms['can_read']) && $perms['can_read']) {
                     GroupMenuAccess::create([
                         'group_id' => $groupId,
-                        'menu_id' => $menuId,
+                        'menu_code' => $menuCode,
                         'can_create' => $perms['can_create'] ?? false,
                         'can_read' => true,
                         'can_update' => $perms['can_update'] ?? false,

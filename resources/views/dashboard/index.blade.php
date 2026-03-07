@@ -28,14 +28,14 @@
                     <div class="card-header">
                         <h3 class="card-title">
                             <i class="fas fa-chart-pie mr-1"></i>
-                            Welcome to JAI E-Kanban System
+                            Welcome to Admin System
                         </h3>
                     </div>
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-12">
-                                <p class="lead">Electronic Kanban Management System</p>
-                                <p>This system helps you manage kanban cards, suppliers, and parts efficiently using modern technology.</p>
+                                <p class="lead">Base Admin Management System</p>
+                                <p>This is a base admin system. Start building your application here.</p>
                             </div>
                         </div>
                     </div>

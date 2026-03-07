@@ -26,10 +26,4 @@ class UserGroup extends Model
         return $this->hasMany(GroupMenuAccess::class, 'group_id');
     }
 
-    public function menus()
-    {
-        return $this->belongsToMany(Menu::class, 'group_menu_access', 'group_id', 'menu_id')
-                    ->withPivot(['can_create', 'can_read', 'can_update', 'can_delete'])
-                    ->withTimestamps();
-    }
 }

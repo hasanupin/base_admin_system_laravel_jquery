@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
-use App\Models\Menu;
 use App\Models\GroupMenuAccess;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,30 +24,32 @@ class AppServiceProvider extends ServiceProvider
         // Share menu data with all views
         View::composer('*', function ($view) {
             $menus = [];
-            
+
             if (auth()->check()) {
                 $user = auth()->user();
-                $groupId = $user->group_id;
-                
-                // Get menus with read access
-                $accessibleMenuIds = GroupMenuAccess::where('group_id', $groupId)
+
+                $accessibleCodes = GroupMenuAccess::where('group_id', $user->group_id)
                     ->where('can_read', true)
-                    ->pluck('menu_id')
+                    ->pluck('menu_code')
                     ->toArray();
-                
-                // Get parent menus
-                $menus = Menu::with(['children' => function($query) use ($accessibleMenuIds) {
-                        $query->where('is_active', 1)
-                              ->whereIn('id', $accessibleMenuIds)
-                              ->orderBy('order');
-                    }])
-                    ->whereNull('parent_id')
-                    ->where('is_active', 1)
-                    ->whereIn('id', $accessibleMenuIds)
-                    ->orderBy('order')
-                    ->get();
+
+                foreach (config('menu.main_menu', []) as $item) {
+                    if (!in_array($item['code'], $accessibleCodes)) {
+                        continue;
+                    }
+
+                    if (is_array($item['sub_menu'])) {
+                        $children = array_values(array_filter(
+                            $item['sub_menu'],
+                            fn($child) => in_array($child['code'], $accessibleCodes)
+                        ));
+                        $item['sub_menu'] = $children ?: '#';
+                    }
+
+                    $menus[] = $item;
+                }
             }
-            
+
             $view->with('userMenus', $menus);
         });
     }

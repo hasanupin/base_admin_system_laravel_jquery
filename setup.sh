@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# JAI E-Kanban Quick Start Script
+# Admin System Quick Start Script
 # This script will set up and start the application
 
 echo "========================================="
-echo "JAI E-Kanban - Quick Start"
+echo "Admin System - Quick Start"
 echo "========================================="
 echo ""
 
@@ -71,7 +71,7 @@ echo "📱 Application URL: http://localhost:8001"
 echo ""
 echo "🗄️  Database Information:"
 echo "   - Host: localhost:3307"
-echo "   - Database: jai_e_kanban"
+echo "   - Database: base_admin"
 echo "   - Username: laravel_user"
 echo "   - Password: laravel_password"
 echo ""

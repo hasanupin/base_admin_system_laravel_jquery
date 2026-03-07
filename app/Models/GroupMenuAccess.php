@@ -10,7 +10,7 @@ class GroupMenuAccess extends Model
 
     protected $fillable = [
         'group_id',
-        'menu_id',
+        'menu_code',
         'can_create',
         'can_read',
         'can_update',
@@ -29,8 +29,4 @@ class GroupMenuAccess extends Model
         return $this->belongsTo(UserGroup::class, 'group_id');
     }
 
-    public function menu()
-    {
-        return $this->belongsTo(Menu::class, 'menu_id');
-    }
 }

@@ -84,9 +84,7 @@ class User extends Authenticatable
         }
 
         $hasPermission = GroupMenuAccess::where('group_id', $this->group_id)
-            ->whereHas('menu', function ($query) use ($menuCode) {
-                $query->where('code', $menuCode);
-            })
+            ->where('menu_code', $menuCode)
             ->where($permission, true)
             ->exists();
 

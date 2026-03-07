@@ -1,4 +1,4 @@
-# JAI E-Kanban - Quick Command Reference
+# Admin System - Quick Command Reference
 
 ## Initial Setup
 
@@ -33,7 +33,7 @@ docker-compose logs -f app
 docker-compose exec app bash
 
 # Access container shell (using docker exec)
-docker exec -it jai_e_kanban_app bash
+docker exec -it base_admin_app bash
 ```
 
 ## Artisan Commands
@@ -78,16 +78,16 @@ docker-compose exec app composer dump-autoload
 
 ```bash
 # Access MySQL shell (inside Docker)
-docker-compose exec db mysql -u laravel_user -plaravel_password jai_e_kanban
+docker-compose exec db mysql -u laravel_user -plaravel_password base_admin
 
 # Access MySQL from host machine
-mysql -h 127.0.0.1 -P 3308 -u laravel_user -plaravel_password jai_e_kanban
+mysql -h 127.0.0.1 -P 3308 -u laravel_user -plaravel_password base_admin
 
 # Export database
-docker-compose exec db mysqldump -u laravel_user -plaravel_password jai_e_kanban > backup.sql
+docker-compose exec db mysqldump -u laravel_user -plaravel_password base_admin > backup.sql
 
 # Import database
-docker-compose exec -T db mysql -u laravel_user -plaravel_password jai_e_kanban < backup.sql
+docker-compose exec -T db mysql -u laravel_user -plaravel_password base_admin < backup.sql
 ```
 
 ## Useful Checks
@@ -134,7 +134,7 @@ docker stats
 ## Database Credentials
 
 - **Host:** db (inside Docker) or localhost:3308 (external)
-- **Database:** jai_e_kanban
+- **Database:** base_admin
 - **Username:** laravel_user
 - **Password:** laravel_password
 - **Root Password:** root_password

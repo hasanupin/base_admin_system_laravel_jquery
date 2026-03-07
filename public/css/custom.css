@@ -1,7 +1,7 @@
 :root {
-    --kanban-primary: #0d6efd;
-    --kanban-primary-dark: #0b5ed7;
-    --kanban-primary-light: #f0f6ff;
+    --admin-primary: #0d6efd;
+    --admin-primary-dark: #0b5ed7;
+    --admin-primary-light: #f0f6ff;
 }
 
 body.hold-transition {
@@ -9,7 +9,7 @@ body.hold-transition {
 }
 
 .main-header.navbar-primary {
-    background: linear-gradient(90deg, var(--kanban-primary-dark) 0%, var(--kanban-primary) 100%);
+    background: linear-gradient(90deg, var(--admin-primary-dark) 0%, var(--admin-primary) 100%);
     box-shadow: 0 0.125rem 0.5rem rgba(13, 110, 253, 0.35);
 }
 
@@ -30,7 +30,7 @@ body.hold-transition {
 }
 
 .brand-link {
-    background: linear-gradient(135deg, var(--kanban-primary) 0%, var(--kanban-primary-dark) 100%);
+    background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
     color: #fff !important;
     border-bottom: none;
 }
@@ -42,7 +42,7 @@ body.hold-transition {
 
 .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
 .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active:hover {
-    background: linear-gradient(135deg, var(--kanban-primary-dark) 0%, var(--kanban-primary) 100%);
+    background: linear-gradient(135deg, var(--admin-primary-dark) 0%, var(--admin-primary) 100%);
     color: #fff;
 }
 
@@ -63,22 +63,22 @@ body.hold-transition {
 }
 
 .card-primary:not(.card-outline) > .card-header {
-    background: linear-gradient(135deg, var(--kanban-primary-dark) 0%, var(--kanban-primary) 100%);
+    background: linear-gradient(135deg, var(--admin-primary-dark) 0%, var(--admin-primary) 100%);
 }
 
 .btn-primary {
-    background: var(--kanban-primary);
-    border-color: var(--kanban-primary);
+    background: var(--admin-primary);
+    border-color: var(--admin-primary);
 }
 
 .btn-primary:hover,
 .btn-primary:focus {
-    background: var(--kanban-primary-dark);
-    border-color: var(--kanban-primary-dark);
+    background: var(--admin-primary-dark);
+    border-color: var(--admin-primary-dark);
 }
 
 .badge-primary {
-    background-color: var(--kanban-primary);
+    background-color: var(--admin-primary);
 }
 
 .login-page {
@@ -87,7 +87,7 @@ body.hold-transition {
 
 .login-card-body,
 .register-card-body {
-    border-top: 3px solid var(--kanban-primary);
+    border-top: 3px solid var(--admin-primary);
 }
 
 .card-filter {
@@ -112,7 +112,7 @@ body.hold-transition {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--kanban-primary-dark);
+    color: var(--admin-primary-dark);
     margin-bottom: 0.45rem;
 }
 
@@ -128,7 +128,7 @@ body.hold-transition {
 
 .card-filter .select2-container--bootstrap4 .select2-selection:focus,
 .card-filter .select2-container--bootstrap4 .select2-selection--single .select2-selection__rendered:focus {
-    border-color: var(--kanban-primary);
+    border-color: var(--admin-primary);
 }
 
 .card-filter .select2-container--bootstrap4 .select2-selection__rendered {

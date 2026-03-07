@@ -180,24 +180,24 @@ $(function() {
                 html += '<tbody>';
                 
                 data.menus.forEach(function(menu) {
-                    var perm = permissions[menu.id] || {};
+                    var perm = permissions[menu.code] || {};
                     html += '<tr>';
-                    html += '<td><strong>' + menu.name + '</strong></td>';
-                    html += '<td><input type="checkbox" class="perm-checkbox" data-scope="parent" data-menu-id="' + menu.id + '" data-permission="can_create" name="permissions[' + menu.id + '][can_create]" value="1" ' + (perm.can_create ? 'checked' : '') + '></td>';
-                    html += '<td><input type="checkbox" class="perm-checkbox" data-scope="parent" data-menu-id="' + menu.id + '" data-permission="can_read" name="permissions[' + menu.id + '][can_read]" value="1" ' + (perm.can_read ? 'checked' : '') + '></td>';
-                    html += '<td><input type="checkbox" class="perm-checkbox" data-scope="parent" data-menu-id="' + menu.id + '" data-permission="can_update" name="permissions[' + menu.id + '][can_update]" value="1" ' + (perm.can_update ? 'checked' : '') + '></td>';
-                    html += '<td><input type="checkbox" class="perm-checkbox" data-scope="parent" data-menu-id="' + menu.id + '" data-permission="can_delete" name="permissions[' + menu.id + '][can_delete]" value="1" ' + (perm.can_delete ? 'checked' : '') + '></td>';
+                    html += '<td><strong>' + menu.title + '</strong></td>';
+                    html += '<td><input type="checkbox" class="perm-checkbox" data-scope="parent" data-menu-id="' + menu.code + '" data-permission="can_create" name="permissions[' + menu.code + '][can_create]" value="1" ' + (perm.can_create ? 'checked' : '') + '></td>';
+                    html += '<td><input type="checkbox" class="perm-checkbox" data-scope="parent" data-menu-id="' + menu.code + '" data-permission="can_read" name="permissions[' + menu.code + '][can_read]" value="1" ' + (perm.can_read ? 'checked' : '') + '></td>';
+                    html += '<td><input type="checkbox" class="perm-checkbox" data-scope="parent" data-menu-id="' + menu.code + '" data-permission="can_update" name="permissions[' + menu.code + '][can_update]" value="1" ' + (perm.can_update ? 'checked' : '') + '></td>';
+                    html += '<td><input type="checkbox" class="perm-checkbox" data-scope="parent" data-menu-id="' + menu.code + '" data-permission="can_delete" name="permissions[' + menu.code + '][can_delete]" value="1" ' + (perm.can_delete ? 'checked' : '') + '></td>';
                     html += '</tr>';
-                    
-                    if(menu.children && menu.children.length > 0) {
-                        menu.children.forEach(function(child) {
-                            var childPerm = permissions[child.id] || {};
+
+                    if(Array.isArray(menu.sub_menu) && menu.sub_menu.length > 0) {
+                        menu.sub_menu.forEach(function(child) {
+                            var childPerm = permissions[child.code] || {};
                             html += '<tr>';
-                            html += '<td>&nbsp;&nbsp;&nbsp;&nbsp;' + child.name + '</td>';
-                            html += '<td><input type="checkbox" class="perm-checkbox" data-scope="child" data-parent-id="' + menu.id + '" data-menu-id="' + child.id + '" data-permission="can_create" name="permissions[' + child.id + '][can_create]" value="1" ' + (childPerm.can_create ? 'checked' : '') + '></td>';
-                            html += '<td><input type="checkbox" class="perm-checkbox" data-scope="child" data-parent-id="' + menu.id + '" data-menu-id="' + child.id + '" data-permission="can_read" name="permissions[' + child.id + '][can_read]" value="1" ' + (childPerm.can_read ? 'checked' : '') + '></td>';
-                            html += '<td><input type="checkbox" class="perm-checkbox" data-scope="child" data-parent-id="' + menu.id + '" data-menu-id="' + child.id + '" data-permission="can_update" name="permissions[' + child.id + '][can_update]" value="1" ' + (childPerm.can_update ? 'checked' : '') + '></td>';
-                            html += '<td><input type="checkbox" class="perm-checkbox" data-scope="child" data-parent-id="' + menu.id + '" data-menu-id="' + child.id + '" data-permission="can_delete" name="permissions[' + child.id + '][can_delete]" value="1" ' + (childPerm.can_delete ? 'checked' : '') + '></td>';
+                            html += '<td>&nbsp;&nbsp;&nbsp;&nbsp;' + child.title + '</td>';
+                            html += '<td><input type="checkbox" class="perm-checkbox" data-scope="child" data-parent-id="' + menu.code + '" data-menu-id="' + child.code + '" data-permission="can_create" name="permissions[' + child.code + '][can_create]" value="1" ' + (childPerm.can_create ? 'checked' : '') + '></td>';
+                            html += '<td><input type="checkbox" class="perm-checkbox" data-scope="child" data-parent-id="' + menu.code + '" data-menu-id="' + child.code + '" data-permission="can_read" name="permissions[' + child.code + '][can_read]" value="1" ' + (childPerm.can_read ? 'checked' : '') + '></td>';
+                            html += '<td><input type="checkbox" class="perm-checkbox" data-scope="child" data-parent-id="' + menu.code + '" data-menu-id="' + child.code + '" data-permission="can_update" name="permissions[' + child.code + '][can_update]" value="1" ' + (childPerm.can_update ? 'checked' : '') + '></td>';
+                            html += '<td><input type="checkbox" class="perm-checkbox" data-scope="child" data-parent-id="' + menu.code + '" data-menu-id="' + child.code + '" data-permission="can_delete" name="permissions[' + child.code + '][can_delete]" value="1" ' + (childPerm.can_delete ? 'checked' : '') + '></td>';
                             html += '</tr>';
                         });
                     }

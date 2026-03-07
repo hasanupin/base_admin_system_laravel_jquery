@@ -14,14 +14,14 @@ return new class extends Migration
         Schema::create('group_menu_access', function (Blueprint $table) {
             $table->id();
             $table->foreignId('group_id')->constrained('user_groups')->onDelete('cascade');
-            $table->foreignId('menu_id')->constrained('menus')->onDelete('cascade');
+            $table->string('menu_code', 50);
             $table->boolean('can_create')->default(false);
             $table->boolean('can_read')->default(false);
             $table->boolean('can_update')->default(false);
             $table->boolean('can_delete')->default(false);
             $table->timestamps();
-            
-            $table->unique(['group_id', 'menu_id']);
+
+            $table->unique(['group_id', 'menu_code']);
         });
     }
 

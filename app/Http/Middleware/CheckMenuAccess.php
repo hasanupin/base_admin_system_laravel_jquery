@@ -27,11 +27,10 @@ class CheckMenuAccess
         $groupId = $user->group_id;
         
         // Get menu access permissions
-        $access = GroupMenuAccess::whereHas('menu', function($query) use ($menuCode) {
-            $query->where('code', $menuCode);
-        })->where('group_id', $groupId)
-          ->where($permission, true)
-          ->first();
+        $access = GroupMenuAccess::where('group_id', $groupId)
+            ->where('menu_code', $menuCode)
+            ->where($permission, true)
+            ->first();
 
         if (!$access) {
             abort(403, 'You do not have permission to access this resource');
